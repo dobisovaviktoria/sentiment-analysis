@@ -7,6 +7,30 @@ aspects in text and determines the sentiment towards each aspect individually.
 Unlike traditional sentiment analysis that classifies entire documents, 
 ABSA provides fine-grained insights by analyzing sentiments toward specific entities and features.
 
+## Setup (delete instalation below - doesn't work for me and there is more + requirements.txt is in the code hierarchy as a mandatory file)
+
+### 1. Create and activate a virtual environment (recommended)
+```
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+```
+
+### 2. Install dependencies
+```
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 3. Download the spaCy English model
+```
+python -m spacy download en_core_web_sm
+```
+
+### 4. Preload Hugging Face ABSA model (optional)
+```
+python -m transformers.cli download yangheng/deberta-v3-base-absa-v1.1
+```
+
 ## Installation and Dependencies
 
 To run this project, install the following packages using these commands:
