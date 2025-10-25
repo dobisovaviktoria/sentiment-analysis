@@ -3,7 +3,7 @@ from typing import List
 from base import ABSAAnalyzer, AspectSentiment
 import spacy
 
-class AutoABSA(ABSAAnalyzer):
+class ML_ABSA(ABSAAnalyzer):
     def __init__(self, model_name="yangheng/deberta-v3-base-absa-v1.1"):
         # Load tokenizer and sequence classification model
         self.tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=False)
@@ -48,7 +48,7 @@ class AutoABSA(ABSAAnalyzer):
 
 # Quick Test
 if __name__ == "__main__":
-    analyzer = AutoABSA()
+    analyzer = ML_ABSA()
     test_sentences = [
         "The pizza was delicious but the service was terrible.",
         "Good food and friendly staff.",

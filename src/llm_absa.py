@@ -1,9 +1,3 @@
-# Finally, it's giving me something
-# Not quite finished, but it's working
-# I'll finish it up later
-# Respectfully, I'm in tears and need some good crying myself to sleep
-
-
 import re
 from typing import List
 from base import ABSAAnalyzer, AspectSentiment
