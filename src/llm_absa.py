@@ -6,9 +6,15 @@ import ollama
 class LLMABSA(ABSAAnalyzer):
     def __init__(self, model_name: str = "llama3", verbose: bool = False):
         self.model_name = model_name
-        self.verbose = verbose
+        self.verbose = verbose # does not print debug info
 
     def _generate_prompt(self, text: str) -> str:
+        # each example in the prompt teaches the model something different
+        # 1. Mixed sentiment
+        # 2. Multiple positive sentiments
+        # 3. Negation and neutral
+        # 4. Negation in longer sentence
+        # 5. Compound aspect
         prompt = """You are performing Aspect-Based Sentiment Analysis (ABSA).
 
                     Extract all aspects (products, services, features) mentioned in the sentence and determine the sentiment expressed toward each aspect.
@@ -60,9 +66,9 @@ class LLMABSA(ABSAAnalyzer):
                     model=self.model_name,
                     messages=[{"role": "user", "content": prompt}],
                     options={
-                        "temperature": 0.1,
-                        "top_p": 0.9,
-                        "num_predict": 256,
+                        "temperature": 0.1, # controls creativity, we want the same output all the time -> no creativity
+                        "top_p": 0.9, # uses the top 90% most likely words
+                        "num_predict": 256, # max number of tokens
                     }
                 )
                 return response['message']['content'].strip()
@@ -84,6 +90,7 @@ class LLMABSA(ABSAAnalyzer):
             re.IGNORECASE
         )
 
+        # extracts information we need based on regular expression matching
         for line in raw_output.splitlines():
             match = pattern.search(line)
             if match:
@@ -93,8 +100,12 @@ class LLMABSA(ABSAAnalyzer):
                 try:
                     confidence = float(match.group(3))
                 except ValueError:
-                    confidence = 0.5
+                    confidence = 0.5 # default
 
+                # confidence always between [0, 1]
+                # max(0.0, min(1.0, 1.5))  -> 1.0 (too high, cap at 1.0)
+                # max(0.0, min(1.0, -0.5))  -> 0.0 (too low, cap at 0.0)
+                # max(0.0, min(1.0, 0.7))  -> 0.7 (fine, no change)
                 confidence = max(0.0, min(1.0, confidence))
 
                 text_span = self._find_aspect_span(aspect_text, text)
@@ -111,6 +122,7 @@ class LLMABSA(ABSAAnalyzer):
         return results
 
     def _find_aspect_span(self, aspect_text: str, text: str) -> Optional[tuple]:
+        # e.g. "The pizza was delicious." pizza -> starts at char 4
         start = text.lower().find(aspect_text.lower())
 
         if start >= 0:

@@ -8,17 +8,17 @@ class ML_ABSA(ABSAAnalyzer):
     def __init__(self, model_name="yangheng/deberta-v3-base-absa-v1.1"):
         print(f"Loading model: {model_name}...")
 
-        # Load tokenizer and model
+        # tokenizer splits the sentence and assigns numbers (IDs) to the tokens
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.model = AutoModelForSequenceClassification.from_pretrained(model_name)
 
-        # Set model to evaluation mode
+        # use all neurons for prediction
         self.model.eval()
 
-        # Load spacy for aspect extraction
+        # for extracting aspects
         self.nlp = spacy.load("en_core_web_sm")
 
-        # Label mapping (model outputs: Positive, Negative, Neutral)
+        # for consistency
         self.label_map = {
             'positive': 'positive',
             'negative': 'negative',
@@ -36,20 +36,20 @@ class ML_ABSA(ABSAAnalyzer):
         seen_aspects = set()
 
         for token in doc:
-            # Only extract common nouns and proper nouns
+            # only extract common nouns and proper nouns
             if token.pos_ not in ["NOUN", "PROPN"]:
                 continue
 
-            # Skip pronouns and generic words
+            # skip pronouns and generic words
             if token.text.lower() in ["i", "you", "he", "she", "it", "we", "they", "me", "him", "her", "us", "them"]:
                 continue
 
-            # Get the base noun
+            # get the base noun
             aspect_text = token.text
             start = token.idx
             end = token.idx + len(token.text)
 
-            # Avoid duplicates
+            # avoid duplicates
             aspect_lower = aspect_text.lower()
             if aspect_lower in seen_aspects:
                 continue
@@ -60,27 +60,29 @@ class ML_ABSA(ABSAAnalyzer):
         return aspects
 
     def _classify_aspect_sentiment(self, text: str, aspect: str) -> tuple:
+        # specifies for which token we want context (this is how the model was trained)
+        # e.g. This pizza is delicious but service was terrible. [SEP] pizza -> we want context for pizza
         input_text = f"{text} [SEP] {aspect}"
 
-        # Tokenize with truncation for long texts
+        # tokenize with truncation for long texts
         inputs = self.tokenizer(
             input_text,
-            return_tensors="pt",
-            truncation=True,
+            return_tensors="pt", # model works with tensors from PyTorch
+            truncation=True, # if too ong, cut
             max_length=512,
-            padding=True
+            padding=True # every token the same length (consistent sizing) -> adding zeroes e.g. [101, 445, 1069, 698, 0, 0, 0, ...]
         )
 
         # Get prediction
-        with torch.no_grad():
-            outputs = self.model(**inputs)
-            logits = outputs.logits
-            probs = torch.softmax(logits, dim=1)
-            predicted_class = torch.argmax(probs, dim=1).item()
+        with torch.no_grad(): # gradient used for training the model, we are only predicting
+            outputs = self.model(**inputs) # prediction
+            logits = outputs.logits # raw scores before converting to probability
+            probs = torch.softmax(logits, dim=1) # converting logits to probability
+            predicted_class = torch.argmax(probs, dim=1).item() # find the highest probability
             confidence = probs[0][predicted_class].item()
 
-        # Get label and normalize to lowercase
-        label = self.model.config.id2label[predicted_class]
+        # get label and normalize to lowercase
+        label = self.model.config.id2label[predicted_class] #Positive, neutral, Negative
         sentiment = self.label_map.get(label, 'neutral')
 
         return sentiment, confidence
@@ -93,7 +95,7 @@ class ML_ABSA(ABSAAnalyzer):
         results = []
         aspects = self._extract_aspects(text)
 
-        # Classify sentiment for each aspect
+        # classify sentiment for each aspect
         for aspect_text, start, end in aspects:
             try:
                 sentiment, confidence = self._classify_aspect_sentiment(text, aspect_text)
@@ -108,7 +110,7 @@ class ML_ABSA(ABSAAnalyzer):
                 )
             except Exception as e:
                 print(f"Error classifying aspect '{aspect_text}': {e}")
-                # Add with neutral sentiment as fallback
+                # add with neutral sentiment as fallback
                 results.append(
                     AspectSentiment(
                         aspect=aspect_text,
