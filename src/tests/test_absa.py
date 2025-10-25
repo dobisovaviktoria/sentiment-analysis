@@ -220,6 +220,13 @@ def test_neutral_sentiment(ml_analyzer):
     assert ("restaurant", "neutral") in aspects
 # when the sentence is factual or opinion-ambiguous, this model can return as "neural".
 
+def test_ml_absa_sarcasm(ml_analyzer):
+    text = "Great, another delayed delivery!"
+    results = ml_analyzer.analyze(text)
+    aspects = {(r.aspect.lower(), r.sentiment) for r in results}
+    assert ("delivery", "negative") in aspects
+
+
 def test_confidence_range(ml_analyzer):
     text = "The service was excellent."
     results = ml_analyzer.analyze(text)
@@ -297,6 +304,15 @@ def test_adjective_only_no_aspect(llm_analyzer):
     # No noun aspects in the text =>results should be empty
     assert results == []
     #should fail
+
+
+def test_llm_absa_sarcasm(llm_analyzer):
+    text = "Great, another delayed delivery!"
+    results = llm_analyzer.analyze(text)
+    aspects = {(r.aspect.lower(), r.sentiment) for r in results}
+
+    assert ("delivery", "negative") in aspects
+
 
 def test_passive_voice(llm_analyzer):
     text = "The service was appreciated by all customers."
