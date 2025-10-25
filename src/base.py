@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 
 @dataclass
 class AspectSentiment:
@@ -7,9 +7,10 @@ class AspectSentiment:
     Data structure to store aspect–sentiment pairs.
     """
     aspect: str
-    sentiment: str       # 'positive', 'negative', or 'neutral'
-    confidence: float    # score between 0 and 1
-    text_span: Tuple[int, int] = None  #  character positions
+    sentiment: str  # 'positive', 'negative', or 'neutral'
+    confidence: float  # score between 0 and 1
+    text_span: Optional[Tuple[int, int]] = None  # character positions (start, end)
+
 
 class ABSAAnalyzer:
     """

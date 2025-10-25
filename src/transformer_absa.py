@@ -1,66 +1,152 @@
-from transformers import AutoTokenizer, AutoModelForSequenceClassification, pipeline
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+import torch
 from typing import List
 from base import ABSAAnalyzer, AspectSentiment
 import spacy
 
 class ML_ABSA(ABSAAnalyzer):
     def __init__(self, model_name="yangheng/deberta-v3-base-absa-v1.1"):
-        # Load tokenizer and sequence classification model
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=False)
+        print(f"Loading model: {model_name}...")
+
+        # Load tokenizer and model
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.model = AutoModelForSequenceClassification.from_pretrained(model_name)
-        self.classifier = pipeline(
-            "text-classification",
-            model=self.model,
-            tokenizer=self.tokenizer,
-            return_all_scores=False
-        )
-        # Load spacy English model for aspect extraction
+
+        # Set model to evaluation mode
+        self.model.eval()
+
+        # Load spacy for aspect extraction
         self.nlp = spacy.load("en_core_web_sm")
 
+        # Label mapping (model outputs: Positive, Negative, Neutral)
+        self.label_map = {
+            'positive': 'positive',
+            'negative': 'negative',
+            'neutral': 'neutral',
+            'Positive': 'positive',
+            'Negative': 'negative',
+            'Neutral': 'neutral'
+        }
+
+        print("Model loaded successfully!")
+
     def _extract_aspects(self, text: str) -> List[tuple]:
-        # identifying aspects and saving them (tuples) into lists
         doc = self.nlp(text)
         aspects = []
-        for chunk in doc.noun_chunks:
-            aspects.append((chunk.text, chunk.start_char, chunk.end_char))
+        seen_aspects = set()
+
+        for token in doc:
+            # Only extract common nouns and proper nouns
+            if token.pos_ not in ["NOUN", "PROPN"]:
+                continue
+
+            # Skip pronouns and generic words
+            if token.text.lower() in ["i", "you", "he", "she", "it", "we", "they", "me", "him", "her", "us", "them"]:
+                continue
+
+            # Get the base noun
+            aspect_text = token.text
+            start = token.idx
+            end = token.idx + len(token.text)
+
+            # Avoid duplicates
+            aspect_lower = aspect_text.lower()
+            if aspect_lower in seen_aspects:
+                continue
+
+            aspects.append((aspect_text, start, end))
+            seen_aspects.add(aspect_lower)
+
         return aspects
 
+    def _classify_aspect_sentiment(self, text: str, aspect: str) -> tuple:
+        input_text = f"{text} [SEP] {aspect}"
+
+        # Tokenize with truncation for long texts
+        inputs = self.tokenizer(
+            input_text,
+            return_tensors="pt",
+            truncation=True,
+            max_length=512,
+            padding=True
+        )
+
+        # Get prediction
+        with torch.no_grad():
+            outputs = self.model(**inputs)
+            logits = outputs.logits
+            probs = torch.softmax(logits, dim=1)
+            predicted_class = torch.argmax(probs, dim=1).item()
+            confidence = probs[0][predicted_class].item()
+
+        # Get label and normalize to lowercase
+        label = self.model.config.id2label[predicted_class]
+        sentiment = self.label_map.get(label, 'neutral')
+
+        return sentiment, confidence
+
     def analyze(self, text: str) -> List[AspectSentiment]:
+        # Handle empty input
+        if not text or not text.strip():
+            return []
+
         results = []
-        # Extract aspects from text
         aspects = self._extract_aspects(text)
+
+        # Classify sentiment for each aspect
         for aspect_text, start, end in aspects:
-            # Combine aspect and sentence as input
-            input_text = f"{text} [ASP] {aspect_text}"
-            prediction = self.classifier(input_text)[0]
-            label = prediction['label'].lower()
-            confidence = prediction['score']
-            results.append(
-                AspectSentiment(
-                    aspect=aspect_text,
-                    sentiment=label,
-                    confidence=confidence,
-                    text_span=(start, end)
+            try:
+                sentiment, confidence = self._classify_aspect_sentiment(text, aspect_text)
+
+                results.append(
+                    AspectSentiment(
+                        aspect=aspect_text,
+                        sentiment=sentiment,
+                        confidence=confidence,
+                        text_span=(start, end)
+                    )
                 )
-            )
+            except Exception as e:
+                print(f"Error classifying aspect '{aspect_text}': {e}")
+                # Add with neutral sentiment as fallback
+                results.append(
+                    AspectSentiment(
+                        aspect=aspect_text,
+                        sentiment='neutral',
+                        confidence=0.33,
+                        text_span=(start, end)
+                    )
+                )
+
         return results
 
 
-# Quick Test
 if __name__ == "__main__":
+    print("Testing Transformer-Based ABSA\n")
+
     analyzer = ML_ABSA()
+
     test_sentences = [
         "The pizza was delicious but the service was terrible.",
         "Good food and friendly staff.",
         "The bad pizza made me sick.",
         "Excellent service with quick delivery.",
         "I did not like the slow service.",
-        "The service wasn't terrible"
+        "The service wasn't terrible."
     ]
 
     for sentence in test_sentences:
-        print(f"\n{'=' * 50}")
-        print(f"Testing: {sentence}")
+        print(f"{'=' * 60}")
+        print(f"Input: {sentence}")
+        print(f"{'-' * 60}")
+
         aspect_results = analyzer.analyze(sentence)
-        for r in aspect_results:
-            print(f"Aspect: {r.aspect}, Sentiment: {r.sentiment}, Confidence: {r.confidence:.4f}, Span: {r.text_span}")
+        if aspect_results:
+            for r in aspect_results:
+                print(f"  Aspect: '{r.aspect}'")
+                print(f"  Sentiment: {r.sentiment}")
+                print(f"  Confidence: {r.confidence:.3f}")
+                print(f"  Span: {r.text_span}")
+                print()
+        else:
+            print("  No aspects detected\n")
