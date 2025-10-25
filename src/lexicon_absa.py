@@ -1,6 +1,6 @@
 from typing import List, Set
 import spacy
-from base import ABSAAnalyzer, AspectSentiment
+from base_absa import ABSAAnalyzer, AspectSentiment
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 class LexiconABSA(ABSAAnalyzer):

@@ -12,7 +12,8 @@ ABSA provides fine-grained insights by analyzing sentiments toward specific enti
 ### 1. Create and activate a virtual environment (recommended)
 ```
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+.venv/Scripts/activate
+
 ```
 
 ### 2. Install dependencies

@@ -1,7 +1,7 @@
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
 from typing import List
-from base import ABSAAnalyzer, AspectSentiment
+from base_absa import ABSAAnalyzer, AspectSentiment
 import spacy
 
 class ML_ABSA(ABSAAnalyzer):

@@ -1,4 +1,4 @@
-spacy>=3.7.2
+spacy>=3.5
 vaderSentiment>=3.3.2
 transformers>=4.44.0
 torch>=2.3.0

@@ -1,0 +1,690 @@
+﻿[
+  {
+    "Review": "The pizza was absolutely delicious.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The service was incredibly slow.",
+    "Liked": "0"
+  },
+  {
+    "Review": "I love the ambiance here.",
+    "Liked": "1"
+  },
+  {
+    "Review": "This is the worst food I've ever tasted.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Fantastic experience from start to finish.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Terrible management and rude staff.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The burger was cold and the fries were soggy.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The steak was cooked perfectly and the service was impeccable.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The food was amazing but the waiter was rude.",
+    "Liked": "0"
+  },
+  {
+    "Review": "While the decor is outdated, the pasta is to die for.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Great atmosphere but overpriced drinks and mediocre food.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Slow service was worth it for the incredible dessert selection.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Oh, great. Another hour waiting for our main course. Fantastic.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Because nothing says 'fine dining' like a hair in your soup.",
+    "Liked": "0"
+  },
+  {
+    "Review": "I'm sure the view is lovely, if you could see it through the dirty windows.",
+    "Liked": "0"
+  },
+  {
+    "Review": "It's a great place if you enjoy being ignored.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The chicken was so dry, I needed three glasses of water to get it down.",
+    "Liked": "0"
+  },
+  {
+    "Review": "My steak was so tender, the knife went through it like butter.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The portions are so large, I have lunch for tomorrow.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The music was so loud I had to shout to have a conversation.",
+    "Liked": "0"
+  },
+  {
+    "Review": "For the price, I expected a lot more.",
+    "Liked": "0"
+  },
+  {
+    "Review": "You get a lot of food for your money here.",
+    "Liked": "1"
+  },
+  {
+    "Review": "It's an... interesting place.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The meal was fine.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Not bad, not great.",
+    "Liked": "0"
+  },
+  {
+    "Review": "I've had better.",
+    "Liked": "0"
+  },
+  {
+    "Review": "I can't think of a better way to spend an evening.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The chef clearly knows what they're doing.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The 'fresh' salad looked anything but.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Don't skip the chocolate lava cake.",
+    "Liked": "1"
+  },
+  {
+    "Review": "I wouldn't recommend the fish.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The burger wasn't bad, but the fries were terrible.",
+    "Liked": "0"
+  },
+  {
+    "Review": "It wasn't the best meal I've ever had, but it was far from the worst.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Meh.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Wow!",
+    "Liked": "1"
+  },
+  {
+    "Review": "Ugh.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The atmosphere was electric, the drinks were creative and strong, and our server was a legend. However, my $40 steak was overcooked and chewy.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Five stars for the appetizers and dessert, one star for the main course and the two-hour wait.",
+    "Liked": "0"
+  },
+  {
+    "Review": "If you're looking for a quiet, romantic dinner, this is not the place. But if you want great, affordable pub food in a lively setting, look no further.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The vegan options are surprisingly delicious, even for a meat-eater like me.",
+    "Liked": "1"
+  },
+  {
+    "Review": "For a restaurant with such a high reputation, the lack of attention to detail was shocking.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They could serve this on a garbage can lid and I'd still come back for more.",
+    "Liked": "1"
+  },
+  {
+    "Review": "I'd rather eat a shoe than have that pasta again.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The only thing hot about the 'spicy' wings was the temperature.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Came for the hype, left with a hole in my wallet and my stomach.",
+    "Liked": "0"
+  },
+  {
+    "Review": "A truly unforgettable dining experience, in the best way possible.",
+    "Liked": "1"
+  },
+  {
+    "Review": "A truly unforgettable dining experience, for all the wrong reasons.",
+    "Liked": "0"
+  },
+  {
+    "Review": "My glass was never empty, and the food came out incredibly fast.",
+    "Liked": "1"
+  },
+  {
+    "Review": "We had to flag down three different people just to get the check.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The place was spotless, which is more than I can say for some other restaurants.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Best sushi I've had outside of Japan.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The coffee was burnt and bitter.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Excellent customer service from the moment we walked in.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The bathrooms were disgusting and smelled terrible.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfectly cooked eggs and crispy bacon.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Undercooked chicken and overcooked vegetables.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The wine list is extensive and reasonably priced.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The menu is very limited and overpriced.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Beautiful presentation on every dish.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Food arrived looking like it had been thrown on the plate.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The staff went above and beyond to make our anniversary special.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The manager was argumentative when we complained about our meal.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Fresh ingredients and creative flavor combinations.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Everything tasted frozen and reheated.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Quick service even during the lunch rush.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Waited 45 minutes for a simple sandwich.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The outdoor seating area is beautiful and peaceful.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Draft beer was warm and flat.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect spot for a business lunch.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Not suitable for children - no kids menu and loud environment.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The bread basket is complimentary and freshly baked.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Charged $5 for a side of sauce that should have been included.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Gluten-free options clearly marked on the menu.",
+    "Liked": "1"
+  },
+  {
+    "Review": "No vegetarian options besides salad.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The cocktails are works of art.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Watered-down drinks and cheap ingredients.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfectly seasoned and balanced flavors.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Everything was oversalted and greasy.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The chef came out to check on our meal personally.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Clearly understaffed and overwhelmed.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Worth every penny.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Complete waste of money.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The attention to detail is remarkable.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Sloppy preparation and careless service.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect for a casual date night.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Too noisy for any kind of conversation.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The specials are always creative and delicious.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Stick to the basics - their specials are disappointing.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Consistently excellent every time we visit.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Inconsistent - great one visit, terrible the next.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The hostess remembered us from our last visit.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Felt unwelcome from the moment we entered.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect portion sizes - left satisfied but not stuffed.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Tiny portions for the price.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The kitchen accommodates dietary restrictions beautifully.",
+    "Liked": "1"
+  },
+  {
+    "Review": "No flexibility with substitutions.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The coffee is locally roasted and exceptional.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Generic, cheap coffee that tastes burnt.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Beautiful historic building with modern comforts.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Dated decor and uncomfortable seating.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The sommelier helped us choose the perfect wine.",
+    "Liked": "1"
+  },
+  {
+    "Review": "The staff knows nothing about the wine list.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect for large groups - they handled our party of 12 flawlessly.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Chaotic and disorganized during busy times.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The desserts are made in-house and spectacular.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Frozen desserts that taste store-bought.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Easy online reservation system.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Reservation system is broken - showed up and they had no record.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Valet parking is efficient and reasonably priced.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Parking is a nightmare in this area.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They remembered it was my birthday without me mentioning it.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Completely ignored our request to celebrate a special occasion.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The bar program is innovative and exciting.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Basic, uninspired cocktail menu.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect cooking temperature on every piece of meat.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Can't seem to get temperatures right - always over or under cooked.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The soup of the day is always a highlight.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Soup was cold in the middle.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They source ingredients from local farms.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Tastes like everything comes from a can or freezer.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The music selection creates a perfect ambiance.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Awful, loud music that ruins the dining experience.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Tables are well-spaced for privacy.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Cramped seating - you can hear every conversation around you.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The staff works together seamlessly.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Staff arguing with each other in front of customers.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect for a quick business lunch.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Lunch took so long I was late returning to work.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The chef's tasting menu is an incredible value.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Tasting menu was pretentious and poorly executed.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They accommodate last-minute changes gracefully.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Rigid and unwilling to accommodate simple requests.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The espresso martini is the best in the city.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Weak, poorly made cocktails.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Clean, modern restrooms.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Dirty restrooms with no toilet paper.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The staff genuinely seems to enjoy working here.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Unhappy staff who clearly don't want to be there.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect crust on the bread.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Stale bread served with dinner.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They comped our dessert when there was a minor issue with our entree.",
+    "Liked": "1"
+  },
+  {
+    "Review": "No apology or compensation when they messed up our order.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The patio is dog-friendly and wonderful.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Not actually dog-friendly despite what their website says.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect balance of sweet and savory in every dish.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Everything was either too sweet or too salty.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Knowledgeable staff who can describe every dish in detail.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Server didn't know the menu and gave wrong information.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfectly executed classic dishes.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Trying too hard to be trendy - execution suffers.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The restaurant is spotlessly clean.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Sticky tables and dirty floors.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They handle food allergies with care and attention.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Not safe for people with food allergies - cross contamination issues.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect romantic lighting.",
+    "Liked": "1"
+  },
+  {
+    "Review": "So dark we needed phone flashlights to read the menu.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The staff anticipates your needs before you ask.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Had to ask for everything multiple times.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect temperature on all the food - hot food hot, cold food cold.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Food arrived lukewarm at best.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They make you feel like a regular even on your first visit.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Made to feel like an inconvenience.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfectly crisp vegetables.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Mushy, overcooked vegetables.",
+    "Liked": "0"
+  },
+  {
+    "Review": "The menu has something for everyone.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Very limited menu with few appealing options.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect execution of complex dishes.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Ambitious menu but poor execution.",
+    "Liked": "0"
+  },
+  {
+    "Review": "They remember our favorite table and drinks.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Completely impersonal service.",
+    "Liked": "0"
+  },
+  {
+    "Review": "Perfect ending to a perfect meal.",
+    "Liked": "1"
+  },
+  {
+    "Review": "Left disappointed and hungry.",
+    "Liked": "0"
+  }
+]

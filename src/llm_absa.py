@@ -1,6 +1,6 @@
 import re
 from typing import List, Optional
-from base import ABSAAnalyzer, AspectSentiment
+from base_absa import ABSAAnalyzer, AspectSentiment
 import ollama
 
 class LLMABSA(ABSAAnalyzer):
