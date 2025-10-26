@@ -24,6 +24,7 @@ This project implements **Aspect-Based Sentiment Analysis (ABSA)** using three d
 python -m venv .venv
 .venv/Scripts/activate
 ```
+MAKE SURE THIS ENVIRONMENT IS SET AS PYTHON INTERPRETER, OTHERWISE THE CODE WILL NOT WORK! 
 
 ### 2. Install dependencies
 ```
