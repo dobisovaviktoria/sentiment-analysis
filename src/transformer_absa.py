@@ -1,7 +1,7 @@
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
 from typing import List
-from base_absa import ABSAAnalyzer, AspectSentiment
+from .base_absa import ABSAAnalyzer, AspectSentiment
 import spacy
 
 class ML_ABSA(ABSAAnalyzer):
@@ -9,7 +9,7 @@ class ML_ABSA(ABSAAnalyzer):
         print(f"Loading model: {model_name}...")
 
         # tokenizer splits the sentence and assigns numbers (IDs) to the tokens
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=False)
         self.model = AutoModelForSequenceClassification.from_pretrained(model_name)
 
         # use all neurons for prediction
@@ -123,32 +123,32 @@ class ML_ABSA(ABSAAnalyzer):
         return results
 
 
-if __name__ == "__main__":
-    print("Testing Transformer-Based ABSA\n")
-
-    analyzer = ML_ABSA()
-
-    test_sentences = [
-        "The pizza was delicious but the service was terrible.",
-        "Good food and friendly staff.",
-        "The bad pizza made me sick.",
-        "Excellent service with quick delivery.",
-        "I did not like the slow service.",
-        "The service wasn't terrible."
-    ]
-
-    for sentence in test_sentences:
-        print(f"{'=' * 60}")
-        print(f"Input: {sentence}")
-        print(f"{'-' * 60}")
-
-        aspect_results = analyzer.analyze(sentence)
-        if aspect_results:
-            for r in aspect_results:
-                print(f"  Aspect: '{r.aspect}'")
-                print(f"  Sentiment: {r.sentiment}")
-                print(f"  Confidence: {r.confidence:.3f}")
-                print(f"  Span: {r.text_span}")
-                print()
-        else:
-            print("  No aspects detected\n")
+# if __name__ == "__main__":
+#     print("Testing Transformer-Based ABSA\n")
+#
+#     analyzer = ML_ABSA()
+#
+#     test_sentences = [
+#         "The pizza was delicious but the service was terrible.",
+#         "Good food and friendly staff.",
+#         "The bad pizza made me sick.",
+#         "Excellent service with quick delivery.",
+#         "I did not like the slow service.",
+#         "The service wasn't terrible."
+#     ]
+#
+#     for sentence in test_sentences:
+#         print(f"{'=' * 60}")
+#         print(f"Input: {sentence}")
+#         print(f"{'-' * 60}")
+#
+#         aspect_results = analyzer.analyze(sentence)
+#         if aspect_results:
+#             for r in aspect_results:
+#                 print(f"  Aspect: '{r.aspect}'")
+#                 print(f"  Sentiment: {r.sentiment}")
+#                 print(f"  Confidence: {r.confidence:.3f}")
+#                 print(f"  Span: {r.text_span}")
+#                 print()
+#         else:
+#             print("  No aspects detected\n")

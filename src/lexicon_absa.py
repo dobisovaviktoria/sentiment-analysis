@@ -1,6 +1,6 @@
 from typing import List, Set
 import spacy
-from base_absa import ABSAAnalyzer, AspectSentiment
+from .base_absa import ABSAAnalyzer, AspectSentiment
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 class LexiconABSA(ABSAAnalyzer):
@@ -154,35 +154,35 @@ class LexiconABSA(ABSAAnalyzer):
         return aspects
 
 
-if __name__ == "__main__":
-    test_sentences = [
-        "The pizza was delicious but the service was terrible.",
-        "Good food and friendly staff.",
-        "The bad pizza made me sick.",
-        "Excellent service with quick delivery.",
-        "I did not like the slow service.",
-        "The restaurant wasn't bad, but the pizza was not good.",
-        "The customer service was outstanding.",
-        "Battery life is great but screen quality is poor.",
-    ]
-
-    analyzer = LexiconABSA()
-    print("Testing Lexicon-Based ABSA")
-    print("=" * 60)
-    print("This implementation uses spaCy for linguistic analysis and VADER for sentiment scoring.\n")
-
-    for sentence in test_sentences:
-        print(f"{'=' * 60}")
-        print(f"Input: {sentence}")
-        print(f"{'-' * 60}")
-        results = analyzer.analyze(sentence)
-
-        if results:
-            for r in results:
-                print(f"  Aspect: '{r.aspect}'")
-                print(f"  Sentiment: {r.sentiment}")
-                print(f"  Confidence: {r.confidence:.3f}")
-                print(f"  Span: {r.text_span}")
-                print()
-        else:
-            print("  No aspects detected\n")
+# if __name__ == "__main__":
+#     test_sentences = [
+#         "The pizza was delicious but the service was terrible.",
+#         "Good food and friendly staff.",
+#         "The bad pizza made me sick.",
+#         "Excellent service with quick delivery.",
+#         "I did not like the slow service.",
+#         "The restaurant wasn't bad, but the pizza was not good.",
+#         "The customer service was outstanding.",
+#         "Battery life is great but screen quality is poor.",
+#     ]
+#
+#     analyzer = LexiconABSA()
+#     print("Testing Lexicon-Based ABSA")
+#     print("=" * 60)
+#     print("This implementation uses spaCy for linguistic analysis and VADER for sentiment scoring.\n")
+#
+#     for sentence in test_sentences:
+#         print(f"{'=' * 60}")
+#         print(f"Input: {sentence}")
+#         print(f"{'-' * 60}")
+#         results = analyzer.analyze(sentence)
+#
+#         if results:
+#             for r in results:
+#                 print(f"  Aspect: '{r.aspect}'")
+#                 print(f"  Sentiment: {r.sentiment}")
+#                 print(f"  Confidence: {r.confidence:.3f}")
+#                 print(f"  Span: {r.text_span}")
+#                 print()
+#         else:
+#             print("  No aspects detected\n")

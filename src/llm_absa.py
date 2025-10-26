@@ -1,6 +1,6 @@
 import re
 from typing import List, Optional
-from base_absa import ABSAAnalyzer, AspectSentiment
+from .base_absa import ABSAAnalyzer, AspectSentiment
 import ollama
 
 class LLMABSA(ABSAAnalyzer):
@@ -152,40 +152,40 @@ class LLMABSA(ABSAAnalyzer):
         return results
 
 
-if __name__ == "__main__":
-    print("Testing LLM-Based ABSA")
-    print("=" * 60)
-
-    analyzer = LLMABSA(model_name="llama3", verbose=True)
-
-    test_sentences = [
-        "The pizza was delicious but the service was terrible.",
-        "Good food and friendly staff.",
-        "The bad pizza made me sick.",
-        "Excellent service with quick delivery.",
-        "I did not like the slow service.",
-        "The service wasn't terrible.",
-        "The battery life is amazing but the screen is just okay.",
-        "I'm not impressed with the camera quality.",
-    ]
-
-    for sentence in test_sentences:
-        print(f"\n{'=' * 60}")
-        print(f"Input: {sentence}")
-        print(f"{'-' * 60}")
-
-        try:
-            aspect_results = analyzer.analyze(sentence)
-
-            if aspect_results:
-                for r in aspect_results:
-                    print(f"  Aspect: '{r.aspect}'")
-                    print(f"  Sentiment: {r.sentiment}")
-                    print(f"  Confidence: {r.confidence:.3f}")
-                    print(f"  Span: {r.text_span}")
-                    print()
-            else:
-                print("  No aspects detected\n")
-
-        except Exception as e:
-            print(f"  Error: {e}\n")
+# if __name__ == "__main__":
+#     print("Testing LLM-Based ABSA")
+#     print("=" * 60)
+#
+#     analyzer = LLMABSA(model_name="llama3", verbose=True)
+#
+#     test_sentences = [
+#         "The pizza was delicious but the service was terrible.",
+#         "Good food and friendly staff.",
+#         "The bad pizza made me sick.",
+#         "Excellent service with quick delivery.",
+#         "I did not like the slow service.",
+#         "The service wasn't terrible.",
+#         "The battery life is amazing but the screen is just okay.",
+#         "I'm not impressed with the camera quality.",
+#     ]
+#
+#     for sentence in test_sentences:
+#         print(f"\n{'=' * 60}")
+#         print(f"Input: {sentence}")
+#         print(f"{'-' * 60}")
+#
+#         try:
+#             aspect_results = analyzer.analyze(sentence)
+#
+#             if aspect_results:
+#                 for r in aspect_results:
+#                     print(f"  Aspect: '{r.aspect}'")
+#                     print(f"  Sentiment: {r.sentiment}")
+#                     print(f"  Confidence: {r.confidence:.3f}")
+#                     print(f"  Span: {r.text_span}")
+#                     print()
+#             else:
+#                 print("  No aspects detected\n")
+#
+#         except Exception as e:
+#             print(f"  Error: {e}\n")

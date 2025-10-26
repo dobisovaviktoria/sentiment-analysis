@@ -74,34 +74,122 @@ Required Python packages (with versions specified in requirements.txt):
 
 ## 4. Usage Examples
 
+All the model implementation classes have a small commented out section for test running. If you wish to run individual models and see the results on a small controlled dataset, uncomment and run.
+
 ### 1. Lexicon-based ABSA
 ```
 from src.lexicon_absa import LexiconABSA
 
-analyzer = LexiconABSA()
-results = analyzer.analyze("The pizza was delicious but the service was terrible.")
-for r in results:
-    print(r.aspect, r.sentiment, r.confidence)
+if __name__ == "__main__":
+    test_sentences = [
+        "The pizza was delicious but the service was terrible.",
+        "Good food and friendly staff.",
+        "The bad pizza made me sick.",
+        "Excellent service with quick delivery.",
+        "I did not like the slow service.",
+        "The restaurant wasn't bad, but the pizza was not good.",
+        "The customer service was outstanding.",
+        "Battery life is great but screen quality is poor.",
+    ]
+
+    analyzer = LexiconABSA()
+    print("Testing Lexicon-Based ABSA")
+    print("=" * 60)
+    print("This implementation uses spaCy for linguistic analysis and VADER for sentiment scoring.\n")
+
+    for sentence in test_sentences:
+        print(f"{'=' * 60}")
+        print(f"Input: {sentence}")
+        print(f"{'-' * 60}")
+        results = analyzer.analyze(sentence)
+
+        if results:
+            for r in results:
+                print(f"  Aspect: '{r.aspect}'")
+                print(f"  Sentiment: {r.sentiment}")
+                print(f"  Confidence: {r.confidence:.3f}")
+                print(f"  Span: {r.text_span}")
+                print()
+        else:
+            print("  No aspects detected\n")
 ```
 
 ### 2. Transformer-based ABSA
 ```
 from src.transformer_absa import ML_ABSA
 
-analyzer = ML_ABSA()
-results = analyzer.analyze("Good food and friendly staff.")
-for r in results:
-    print(r.aspect, r.sentiment, r.confidence)
+if __name__ == "__main__":
+    print("Testing Transformer-Based ABSA\n")
+
+    analyzer = ML_ABSA()
+
+    test_sentences = [
+        "The pizza was delicious but the service was terrible.",
+        "Good food and friendly staff.",
+        "The bad pizza made me sick.",
+        "Excellent service with quick delivery.",
+        "I did not like the slow service.",
+        "The service wasn't terrible."
+    ]
+
+    for sentence in test_sentences:
+        print(f"{'=' * 60}")
+        print(f"Input: {sentence}")
+        print(f"{'-' * 60}")
+
+        aspect_results = analyzer.analyze(sentence)
+        if aspect_results:
+            for r in aspect_results:
+                print(f"  Aspect: '{r.aspect}'")
+                print(f"  Sentiment: {r.sentiment}")
+                print(f"  Confidence: {r.confidence:.3f}")
+                print(f"  Span: {r.text_span}")
+                print()
+        else:
+            print("  No aspects detected\n")
 ```
 
 ### 3. LLM-based ABSA
 ```
 from src.llm_absa import LLMABSA
 
-analyzer = LLMABSA(model_name="llama3", verbose=True)
-results = analyzer.analyze("The battery life is amazing but the screen is just okay.")
-for r in results:
-    print(r.aspect, r.sentiment, r.confidence)
+if __name__ == "__main__":
+    print("Testing LLM-Based ABSA")
+    print("=" * 60)
+
+    analyzer = LLMABSA(model_name="llama3", verbose=True)
+
+    test_sentences = [
+        "The pizza was delicious but the service was terrible.",
+        "Good food and friendly staff.",
+        "The bad pizza made me sick.",
+        "Excellent service with quick delivery.",
+        "I did not like the slow service.",
+        "The service wasn't terrible.",
+        "The battery life is amazing but the screen is just okay.",
+        "I'm not impressed with the camera quality.",
+    ]
+
+    for sentence in test_sentences:
+        print(f"\n{'=' * 60}")
+        print(f"Input: {sentence}")
+        print(f"{'-' * 60}")
+
+        try:
+            aspect_results = analyzer.analyze(sentence)
+
+            if aspect_results:
+                for r in aspect_results:
+                    print(f"  Aspect: '{r.aspect}'")
+                    print(f"  Sentiment: {r.sentiment}")
+                    print(f"  Confidence: {r.confidence:.3f}")
+                    print(f"  Span: {r.text_span}")
+                    print()
+            else:
+                print("  No aspects detected\n")
+
+        except Exception as e:
+            print(f"  Error: {e}\n")
 ```
 
 ## 5. API Interface
@@ -140,7 +228,7 @@ Within this approach, we used spaCy’s noun chunker to capture multi-word aspec
 
 For connecting options to aspects, we relied on dependency parsing rather than simple proximity since it better matches the actual grammatical relationship and avoids pairing the wrong opinion with the wrong aspect.
 
-To handle negation, we manually checked for negation words in the relevant parts of the parse tree because lexicon scores like VADER don’t always catch these context clues. VADER was chosen as the sentiment scorer since it’s fast and tuned for reviews in English. On top of that, averaging sentiment when multiple options are present as VADER does provides a balanced score.
+To handle negation, we manually checked for negation words in the relevant parts of the parse tree because lexicon scores like VADER don’t always catch these context clues. VADER was chosen as the sentiment scorer since it’s fast and tuned for reviews in English. On top of that, averaging sentiment when multiple options are present as VADER does provide a balanced score.
 
 Fallbacks like proximity-based sentiment were added to catch cases the rules might miss, therefore prioritizing coverage over precision.
 
