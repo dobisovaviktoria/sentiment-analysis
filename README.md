@@ -1,19 +1,28 @@
 # Aspect-Based Sentiment Analysis System: Development Report
 
-## Project Overview
+## 1. Project Overview
 
-This project implements a lexicon-based Aspect-Based Sentiment Analysis (ABSA) system that identifies specific 
-aspects in text and determines the sentiment towards each aspect individually.
-Unlike traditional sentiment analysis that classifies entire documents, 
-ABSA provides fine-grained insights by analyzing sentiments toward specific entities and features.
+This project implements **Aspect-Based Sentiment Analysis (ABSA)** using three different approaches:
 
-## Setup (delete instalation below - doesn't work for me and there is more + requirements.txt is in the code hierarchy as a mandatory file)
+1. **Lexicon-Based Approach**  
+   Uses linguistic rules and a sentiment lexicon (VADER) to extract aspects and determine sentiment without any machine learning.
 
-### 1. Create and activate a virtual environment (recommended)
+2. **Transformer-Based Approach**  
+   Utilizes pre-trained transformer models (DeBERTa) to classify sentiment for extracted aspects.  
+
+3. **LLM-Based Approach**  
+   Employs a local large language model (LLama 3 via Ollama) to extract aspects and their sentiment from text.  
+
+**Goal:** Compare classical lexicon-based methods with modern ML and LLM techniques to understand trade-offs in accuracy, flexibility, and resource usage.
+
+---
+
+## 2. Setup
+
+### 1. Create and activate a virtual environment
 ```
 python -m venv .venv
 .venv/Scripts/activate
-
 ```
 
 ### 2. Install dependencies
@@ -32,128 +41,118 @@ python -m spacy download en_core_web_sm
 python -m transformers.cli download yangheng/deberta-v3-base-absa-v1.1
 ```
 
-## Installation and Dependencies
+### 5. Install Ollama locally and pull the correct model
+```
+Go to the Ollama website: https://ollama.com
+After download, go to the terminal
 
-To run this project, install the following packages using these commands:
+Pull the model:
+ollama pull llama3
 
-```bash
-# Install core packages
-pip install spacy  (version 3.5 else en_core_web_sm will have uncomapatiable error)
-
-pip install vaderSentiment
-
-# Download spaCy English model
-python -m spacy download en_core_web_sm
-
+Open the Ollama on your machine
 ```
 
-## The Problem: Inconsistent Sentiment Detection
+## 3. Dependencies
 
-During initial development, our system demonstrated inconsistent performance across different sentence structures:
+Required Python packages (with versions specified in requirements.txt):
 
-**Successful Cases:**
-- Direct adjective-noun patterns: "Good pizza," "Friendly staff" → Correctly detected
-- Simple modifications: "The bad service" → Properly identified as negative
+- spacy >= 3.5
+- vaderSentiment >= 3.3.2
+- transformers >= 4.44.0
+- torch >= 2.3.0
+- pandas >= 2.2.0
+- numpy >= 1.26.0
+- matplotlib >= 3.8.0
+- seaborn >= 0.13.0
+- psutil >= 5.9.0
+- memory-profiler >= 0.61.0
+- ollama >= 0.1.0
+- sentencepiece >= 0.1.99
+- protobuf >= 4.23.0
+- tiktoken >= 0.4.0
+- pytest >= 8.0.0
 
-**Failed Cases:**
-- Copula constructions: "The pizza was delicious," "Service was terrible" → Neutral sentiment (0.0 confidence)
-- Complex sentences: "I did not like the slow service" → Failed to detect negative sentiment
+## 4. Usage Examples
 
-The system consistently returned neutral sentiment with zero confidence for sentences using linking verbs,
-despite clear positive or negative meaning to human readers.
-
-## Root Cause Analysis
-
-The core issue was identified in the opinion extraction logic. 
-Our initial implementation could only handle simple grammatical patterns where adjectives directly modified nouns. 
-It failed to recognize **copula constructions** - sentences where linking verbs (was, were, is, are, seem, become)
-connect aspects to their opinion words.
-
-**Technical Breakdown:**
-In the sentence "The pizza was delicious":
-- "pizza" connects to "was" as a nominal subject (nsubj)
-- "was" connects to "delicious" as an adjective complement (acomp)
-- Our system missed the indirect relationship between "pizza" and "delicious" through the copula verb
-
-## VADER Sentiment Analysis Integration
-
-We integrated the VADER sentiment analyzer, which is particularly effective for social media text 
-and informal language. 
-VADER provides several advantages:
-
-- **Context awareness**: Handles capitalization, punctuation, and degree modifiers
-- **Lexicon-based**: Uses a comprehensive sentiment lexicon
-- **Compound scoring**: Returns normalized scores between -1 (most negative) and +1 (most positive)
-
-However, VADER has limitations with domain-specific terms and some descriptive adjectives,
-which we addressed through custom extensions.
-
-## The Solution: Enhanced Opinion Extraction
-
-We completely revised the opinion extraction methodology to handle multiple grammatical patterns:
-
-### 1. Direct Modifiers
-- Handles simple adjective-noun constructions: "good pizza"
-- Checks for negation in direct children: "not good pizza"
-
-### 2. Copula Constructions
-- Detects patterns: [noun] + [copula verb] + [adjective]
-- Handles various copula verbs: be, is, was, were, are, am, seem, appear, become
-- Processes adjective complements (acomp) through dependency parsing
-
-### 3. Enhanced Negation Handling
-- Identifies negation words: not, no, never
-- Properly combines negations with opinion words: "not delicious"
-
-### 4. Contextual Fallback
-- Implements proximity-based opinion detection as backup
-- Searches for adjectives near aspects when dependency parsing fails
-
-## Implementation Results
-
-**Before Enhancement:**
+### 1. Lexicon-based ABSA
 ```
-"The pizza was delicious" → Aspect: pizza, Sentiment: neutral, Confidence: 0.0
-"Service was terrible" → Aspect: service, Sentiment: neutral, Confidence: 0.0
+from src.lexicon_absa import LexiconABSA
+
+analyzer = LexiconABSA()
+results = analyzer.analyze("The pizza was delicious but the service was terrible.")
+for r in results:
+    print(r.aspect, r.sentiment, r.confidence)
 ```
 
-**After Enhancement:**
+### 2. Transformer-based ABSA
 ```
-"The pizza was delicious" → Aspect: pizza, Sentiment: positive, Confidence: 0.57
-"Service was terrible" → Aspect: service, Sentiment: negative, Confidence: 0.74
+from src.transformer_absa import ML_ABSA
+
+analyzer = ML_ABSA()
+results = analyzer.analyze("Good food and friendly staff.")
+for r in results:
+    print(r.aspect, r.sentiment, r.confidence)
 ```
 
-The system now correctly handles all test cases, including various sentence structures and negation patterns.
+### 3. LLM-based ABSA
+```
+from src.llm_absa import LLMABSA
 
-## Key Technical Learnings
+analyzer = LLMABSA(model_name="llama3", verbose=True)
+results = analyzer.analyze("The battery life is amazing but the screen is just okay.")
+for r in results:
+    print(r.aspect, r.sentiment, r.confidence)
+```
 
-### 1. Natural Language Complexity
-Real-world text employs diverse grammatical structures that require multiple parsing strategies.
-A single approach cannot handle the variety of linguistic patterns found in authentic language.
+## 5. API Interface
+All 3 implementations share the same interface:
+```
+analyze(text: str) -> List[AspectSentiment]
+```
 
-### 2. Dependency Parsing Importance
-SpaCy's dependency parsing provides crucial grammatical relationships that enable accurate opinion-aspect association. Understanding tags like nsubj, acomp, and amod is essential for effective ABSA.
+Where AspectSentiment contains:
 
-### 3. Systematic Debugging Methodology
-Comprehensive testing with diverse sentence structures revealed exact failure patterns.
-The debug-then-fix approach proved more efficient than theoretical analysis alone.
+- aspect: The extracted noun/noun phrase.
+- sentiment: One of positive, negative, neutral.
+- confidence: Confidence score between 0.0 and 1.0.
+- text_span: Tuple (start_idx, end_idx) indicating position in the original text.
 
-### 4. Linguistic Awareness
-Understanding English grammar rules, particularly copula constructions and complement relationships,
-is crucial for developing robust NLP systems.
+## 6. Running Notebooks
+- ensure that the virtual environment is running
+- make sure src is in the Python path
+```
+import sys
+import os
+sys.path.append(os.path.abspath("../src"))
+```
 
-### 5. Lexicon Limitations
-VADER's social media orientation required custom extensions for domain-specific vocabulary, demonstrating the importance of adaptable sentiment resources.
+## 7. Testing
+Run unit tests:
+```
+pytest tests/
+```
 
-## Future Enhancements
+## 8. Design Decisions
 
-### Short-term Improvements
-- Expand custom lexicon for domain-specific terminology
-- Enhance negation handling for complex constructions
+### Lexicon-based Approach
 
-### Long-term Development
-- Implement machine learning approaches for better generalization
-- Develop context-aware sentiment analysis
-- Add multi-word aspect detection capabilities
-- Support for irony and sarcasm detection
+Within this approach, we used spaCy’s noun chunker to capture multi-word aspects like “battery life” instead of just grabbing individual nouns, which makes the extraction more accurate for real-world sentences.
+
+For connecting options to aspects, we relied on dependency parsing rather than simple proximity since it better matches the actual grammatical relationship and avoids pairing the wrong opinion with the wrong aspect.
+
+To handle negation, we manually checked for negation words in the relevant parts of the parse tree because lexicon scores like VADER don’t always catch these context clues. VADER was chosen as the sentiment scorer since it’s fast and tuned for reviews in English. On top of that, averaging sentiment when multiple options are present as VADER does provides a balanced score.
+
+Fallbacks like proximity-based sentiment were added to catch cases the rules might miss, therefore prioritizing coverage over precision.
+
+### Transformer-based Approach
+
+For the transformer method, aspect extraction stayed rule-based (using spaCy) to keep the code efficient and interpretable while prediction was left for the model, which can handle context better. 
+
+Ignoring pronouns and duplicates during extraction helps avoid noise and irrelevant predictions. Using a model’s output probabilities as confidence scores gives a straightforward measure of certainty. Error handling defaults to neutral sentiment with low confidence to keep the pipeline robust if the model hits anything unusual. 
+
+### LLM-based Approach
+
+In the LLM setup, prompt design was prioritized, with multiple real examples and explicit format instructions, to minimize ambiguity and give us a consistent result. We included both positive and negative examples, common pitfalls and specific rules so the LLM would learn the boundaries of the task. 
+
+Parsing results with regular expressions was necessary because the model output is in plain text, not structured data. Several checks including capping confidence and validating aspect location were added to ensure the desired outcome. 
 
