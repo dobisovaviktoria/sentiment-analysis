@@ -1,5 +1,9 @@
 # Aspect-Based Sentiment Analysis System: Development Report
 
+## Authors
+- Nang Cherry Naw
+- Viktória Dobišová
+
 ## 1. Project Overview
 
 This project implements **Aspect-Based Sentiment Analysis (ABSA)** using three different approaches:
